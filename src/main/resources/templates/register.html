@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Register | FitSquad Hub</title>
+
+    <!-- Inderjeet Singh Gharu -->
+    <!-- CPAN-228 - Lab 5 & 6 -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            color: white;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 480px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .brand-icon {
+            font-size: 45px;
+            color: #38bdf8;
+        }
+
+        .form-control {
+            background: #0f172a;
+            border: 1px solid #475569;
+            color: white;
+            padding: 12px;
+        }
+
+        .form-control:focus {
+            background: #0f172a;
+            color: white;
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+        }
+
+        .form-control::placeholder {
+            color: #94a3b8;
+        }
+
+        .coach-option {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        .btn-register {
+            background: #38bdf8;
+            color: #0f172a;
+            font-weight: bold;
+            padding: 12px;
+            border: none;
+        }
+
+        .btn-register:hover {
+            background: #0ea5e9;
+            color: white;
+        }
+
+        .login-link {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        .login-link:hover {
+            text-decoration: underline;
+        }
+
+        .muted-text {
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-card">
+
+    <div class="text-center mb-4">
+
+        <i class="bi bi-person-plus-fill brand-icon"></i>
+
+        <h2 class="fw-bold mt-2">FitSquad Hub</h2>
+
+        <h4>Create Account</h4>
+
+        <p class="muted-text">
+            Join our fitness community today.
+        </p>
+
+    </div>
+
+    <!-- Registration error message -->
+
+    <div th:if="${error}"
+         class="alert alert-danger"
+         th:text="${error}">
+    </div>
+
+    <!-- Registration form -->
+
+    <form th:action="@{/register}"
+          th:object="${user}"
+          method="post">
+
+        <div class="mb-3">
+
+            <label for="username" class="form-label">
+                <i class="bi bi-person me-1"></i>
+                Username
+            </label>
+
+            <input type="text"
+                   class="form-control"
+                   id="username"
+                   th:field="*{username}"
+                   placeholder="Enter your username"
+                   autocomplete="username"
+                   required>
+
+        </div>
+
+        <div class="mb-4">
+
+            <label for="password" class="form-label">
+                <i class="bi bi-lock me-1"></i>
+                Password
+            </label>
+
+            <input type="password"
+                   class="form-control"
+                   id="password"
+                   name="password"
+                   placeholder="Create your password"
+                   autocomplete="new-password"
+                   required>
+
+        </div>
+
+        <!-- Coach registration checkbox -->
+
+        <div class="coach-option mb-4">
+
+            <div class="form-check form-switch">
+
+                <input class="form-check-input"
+                       type="checkbox"
+                       id="registerAsCoach"
+                       name="registerAsCoach"
+                       value="true">
+
+                <label class="form-check-label"
+                       for="registerAsCoach">
+
+                    Register as a <strong>Coach</strong>
+
+                </label>
+
+            </div>
+
+            <p class="muted-text small mt-2 mb-0">
+                Coaches can create fitness challenges
+                and access athlete features.
+            </p>
+
+        </div>
+
+        <button type="submit"
+                class="btn btn-register w-100">
+
+            <i class="bi bi-person-check me-1"></i>
+            Create Account
+
+        </button>
+
+    </form>
+
+    <div class="text-center mt-4">
+
+        <span class="muted-text">
+            Already have an account?
+        </span>
+
+        <a th:href="@{/login}" class="login-link">
+            Sign In
+        </a>
+
+    </div>
+
+    <hr>
+
+    <p class="text-center muted-text small mb-0">
+        FitSquad Hub | CPAN-228
+    </p>
+
+</div>
+
+</body>
+</html>
